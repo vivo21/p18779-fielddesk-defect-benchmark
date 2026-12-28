@@ -38,23 +38,33 @@ export default function App() {
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
+    const controller = new AbortController();
     setLoading(true);
     setError("");
-    fetchWorkOrders({
-      search,
-      status: status || undefined,
-      due_before: dueBefore || undefined,
-      page,
-      page_size: pageSize,
-    })
+    fetchWorkOrders(
+      {
+        search,
+        status: status || undefined,
+        due_before: dueBefore || undefined,
+        page,
+        page_size: pageSize,
+      },
+      controller.signal,
+    )
       .then((result) => {
         setData(result);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
         setError(LOAD_ERROR);
         setLoading(false);
       });
+    return () => {
+      controller.abort();
+    };
   }, [search, status, dueBefore, page, pageSize, refreshKey]);
 
   useEffect(() => {
@@ -73,9 +83,6 @@ export default function App() {
       return;
     }
     setPage(next);
-    setSearch("");
-    setStatus("");
-    setDueBefore("");
   }
 
   function handleSaved(_updated: WorkOrder) {

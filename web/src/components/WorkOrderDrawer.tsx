@@ -110,10 +110,16 @@ export default function WorkOrderDrawer({
       });
       setSaving(false);
       onSaved(updated);
-    } catch {
+    } catch (error) {
       setSaving(false);
-      setSaveError("");
-      onSaved(detail);
+      if (error instanceof ApiError) {
+        setSaveError(errorMessage(error.detail));
+        if (error.status === 409 && error.current) {
+          applyDetail(error.current);
+        }
+      } else {
+        setSaveError(GENERIC_ERROR);
+      }
     }
   }
 
