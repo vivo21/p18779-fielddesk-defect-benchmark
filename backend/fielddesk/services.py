@@ -18,10 +18,13 @@ STATUS_KEYS: tuple[str, ...] = tuple(item.value for item in WorkOrderStatus)
 ALLOWED_TRANSITIONS: dict[str, set[str]] = {
     WorkOrderStatus.OPEN.value: {
         WorkOrderStatus.SCHEDULED.value,
+        WorkOrderStatus.IN_PROGRESS.value,
+        WorkOrderStatus.DONE.value,
         WorkOrderStatus.CANCELLED.value,
     },
     WorkOrderStatus.SCHEDULED.value: {
         WorkOrderStatus.IN_PROGRESS.value,
+        WorkOrderStatus.DONE.value,
         WorkOrderStatus.CANCELLED.value,
     },
     WorkOrderStatus.IN_PROGRESS.value: {WorkOrderStatus.DONE.value},
