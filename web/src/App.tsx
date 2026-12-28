@@ -83,6 +83,9 @@ export default function App() {
       return;
     }
     setPage(next);
+    setSearch("");
+    setStatus("");
+    setDueBefore("");
   }
 
   function handleSaved(_updated: WorkOrder) {
