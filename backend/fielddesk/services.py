@@ -62,13 +62,16 @@ def _filters(
 ) -> list:
     conditions = []
     if search and search.strip():
-        term = search.strip().lower()
-        search_conditions = []
-        for column in (WorkOrder.title, WorkOrder.reference, WorkOrder.customer):
-            search_conditions.append(
-                func.lower(column).contains(term, autoescape=True)
+        term = search.strip()
+        escaped = term.replace("%", "\\%")
+        pattern = f"%{escaped}%"
+        conditions.append(
+            or_(
+                WorkOrder.title.ilike(pattern, escape="\\"),
+                WorkOrder.reference.ilike(pattern, escape="\\"),
+                WorkOrder.customer.ilike(pattern, escape="\\"),
             )
-        conditions.append(or_(*search_conditions))
+        )
     if status is not None:
         conditions.append(WorkOrder.status == status.value)
     if due_before is not None:
