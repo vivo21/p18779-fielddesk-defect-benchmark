@@ -111,7 +111,6 @@ def list_work_orders(
     }
     statement = (
         select(WorkOrder)
-        .options(selectinload(WorkOrder.assignee))
         .where(*conditions)
         .order_by(WorkOrder.priority.desc(), WorkOrder.due_at.asc(), WorkOrder.id.asc())
         .offset((page - 1) * page_size)
