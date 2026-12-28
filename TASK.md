@@ -209,6 +209,7 @@ pnpm build
 4. `cd web && pnpm build` 成功。
 5. 独立 verifier 在基线实现上失败，在参考实现与另一种正确实现上通过，在不完整或规避实现上失败。
 6. 保持公开测试、演示数据、接口字段、中文文案与 `data-testid` 兼容。
+7. 独立 verifier 通过 `fielddesk.main.create_app(database_url=None, *, seed=None, static_dir=None)` 启动应用，并通过 `app.state.engine` 统计真实 SQL 语句。请保持这个工厂接口、数据库引擎状态与模块路径可导入。
 
 ## 七、范围
 
