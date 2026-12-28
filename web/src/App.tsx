@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchWorkOrders } from "./api";
 import Filters from "./components/Filters";
 import SummaryCards from "./components/SummaryCards";
@@ -36,8 +36,11 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [toast, setToast] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
+  const requestSequence = useRef(0);
 
   useEffect(() => {
+    const sequence = requestSequence.current + 1;
+    requestSequence.current = sequence;
     setLoading(true);
     setError("");
     fetchWorkOrders({
@@ -48,10 +51,16 @@ export default function App() {
       page_size: pageSize,
     })
       .then((result) => {
+        if (sequence !== requestSequence.current) {
+          return;
+        }
         setData(result);
         setLoading(false);
       })
       .catch(() => {
+        if (sequence !== requestSequence.current) {
+          return;
+        }
         setError(LOAD_ERROR);
         setLoading(false);
       });
@@ -73,9 +82,6 @@ export default function App() {
       return;
     }
     setPage(next);
-    setSearch("");
-    setStatus("");
-    setDueBefore("");
   }
 
   function handleSaved(_updated: WorkOrder) {

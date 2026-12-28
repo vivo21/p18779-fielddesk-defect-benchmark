@@ -110,10 +110,21 @@ export default function WorkOrderDrawer({
       });
       setSaving(false);
       onSaved(updated);
-    } catch {
+    } catch (error) {
       setSaving(false);
-      setSaveError("");
-      onSaved(detail);
+      if (error instanceof ApiError) {
+        setSaveError(errorMessage(error.detail));
+        if (error.status === 409) {
+          try {
+            const latest = await fetchWorkOrder(detail.id);
+            applyDetail(latest);
+          } catch {
+            setSaveError(errorMessage("not_found"));
+          }
+        }
+      } else {
+        setSaveError(GENERIC_ERROR);
+      }
     }
   }
 
