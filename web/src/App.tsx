@@ -38,32 +38,27 @@ export default function App() {
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
     setLoading(true);
     setError("");
-    fetchWorkOrders(
-      {
+    const timer = window.setTimeout(() => {
+      fetchWorkOrders({
         search,
         status: status || undefined,
         due_before: dueBefore || undefined,
         page,
         page_size: pageSize,
-      },
-      controller.signal,
-    )
-      .then((result) => {
-        setData(result);
-        setLoading(false);
       })
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === "AbortError") {
-          return;
-        }
-        setError(LOAD_ERROR);
-        setLoading(false);
-      });
+        .then((result) => {
+          setData(result);
+          setLoading(false);
+        })
+        .catch(() => {
+          setError(LOAD_ERROR);
+          setLoading(false);
+        });
+    }, 180);
     return () => {
-      controller.abort();
+      window.clearTimeout(timer);
     };
   }, [search, status, dueBefore, page, pageSize, refreshKey]);
 
