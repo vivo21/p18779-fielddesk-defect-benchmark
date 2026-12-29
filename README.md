@@ -1,4 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】delivering / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-2 / 2026-12-29
+
+> **分支角色：规避验证。** 本分支用 180 毫秒防抖代替请求取消/序号保护，旧响应仍可覆盖新结果；其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D7 的 `test_d7_latest_search_response_wins`。
 
 # FieldDesk 现场派单台
 
