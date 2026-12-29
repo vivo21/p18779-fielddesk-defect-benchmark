@@ -56,7 +56,7 @@ export default function App() {
           setError(LOAD_ERROR);
           setLoading(false);
         });
-    }, 180);
+    }, 2200);
     return () => {
       window.clearTimeout(timer);
     };

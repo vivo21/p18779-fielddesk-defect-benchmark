@@ -1,6 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-2 / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-8 / 2026-12-29
 
-> **分支角色：规避验证。** 本分支用 180 毫秒防抖代替请求取消/序号保护，旧响应仍可覆盖新结果；其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D7 的 `test_d7_latest_search_response_wins`。
+> **分支角色：规避验证。** 本分支用 2200 毫秒纯防抖代替请求取消/序号保护，不取消或丢弃旧响应；搜索框已切到最新 B 后，旧 A 的两条结果仍会在 B 返回前写回界面。其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D7 的 `test_d7_latest_search_response_wins`。
 
 # FieldDesk 现场派单台
 
