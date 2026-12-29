@@ -216,6 +216,7 @@ def test_d5_transition_table_is_complete(seeded_client):
         payload = {
             "version": prepared["version"],
             "status": target_status,
+            "assignee_id": 1,
         }
         if target_status == "done":
             payload["resolution"] = "试图跳过前置状态。"

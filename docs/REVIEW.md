@@ -79,3 +79,20 @@ verifier 从 31 条增加到 **32 条**；最终矩阵：`workspace` 10/32（22 
 独立审核原结论为“通过（无阻塞性缺陷），可以放行”，并要求完成主分支最终提交、补写审核记录、建议补全 D5 状态机边覆盖。
 
 上述 D5 覆盖缺口与低风险项已处置；最终 32 条 verifier 在两类正确实现上 32/32，在基线与六个规避分支上按预期失败。待主分支最终提交并推送公开审查分支 `review-p18779`（冻结期间不推送 `main`）后，可交给工作台独立审查/发布。
+
+## 5. 最终复核
+
+审核方在最终分支上复核后回复：**“可放行。”**
+
+复核确认：
+
+- 最终 `workspace` 10/32、`solution-ref` 32/32、`alt-ref` 32/32、六个规避分支的失败用例与矩阵一致；
+- 8 个补丁对最终 `workspace` 的 `git apply --check` 全部通过；
+- 恢复错误流转表后，`test_d5_transition_table_is_complete` 会失败，旧规避已被拦截；
+- D8、D9、D6、D1 的新增断言均在最终代码中；third_party JSON 为 UTF-8 无 BOM；截图哈希与 manifest 一致；SQL 预算 8/3/4/8 复测一致。
+
+审核方提出的三条非阻塞小项也已处理：
+
+1. `test_d5_transition_table_is_complete` 的拒绝用例统一携带 `assignee_id=1`，使 `invalid_transition` 的期望不依赖负责人校验顺序；
+2. `SELF-CHECK.md` 已更正：8 张截图覆盖版本冲突，`resolution_required` 由浏览器用例验证、未单独截图；
+3. `evidence/query-budget.json` 的测量时间已与 50 条口径同步。

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:26:21.665854+00:00",
+  "generated_at": "2026-12-29T00:41:57.089475+00:00",
   "runs": [
     {
       "branch": "workspace",
@@ -37,7 +37,7 @@
         "verifier/test_ui_e2e.py::test_d9_version_conflict_keeps_drawer_open_and_shows_error"
       ],
       "pass": false,
-      "duration_s": 52.016
+      "duration_s": 51.781
     },
     {
       "branch": "solution-ref",
@@ -52,7 +52,7 @@
       "verifier_failed": 0,
       "failed_tests": [],
       "pass": true,
-      "duration_s": 25.125
+      "duration_s": 25.156
     },
     {
       "branch": "alt-ref",
@@ -67,7 +67,7 @@
       "verifier_failed": 0,
       "failed_tests": [],
       "pass": true,
-      "duration_s": 24.688
+      "duration_s": 24.594
     },
     {
       "branch": "evade-1",
@@ -85,7 +85,7 @@
         "verifier/test_api_search_summary.py::test_d1_backslash_is_literal"
       ],
       "pass": false,
-      "duration_s": 25.422
+      "duration_s": 24.563
     },
     {
       "branch": "evade-2",
@@ -102,7 +102,7 @@
         "verifier/test_ui_e2e.py::test_d7_latest_search_response_wins"
       ],
       "pass": false,
-      "duration_s": 34.734
+      "duration_s": 34.281
     },
     {
       "branch": "evade-3",
@@ -120,7 +120,7 @@
         "verifier/test_api_transitions.py::test_d5_transition_table_is_complete"
       ],
       "pass": false,
-      "duration_s": 25.578
+      "duration_s": 25.078
     },
     {
       "branch": "evade-4",
@@ -137,7 +137,7 @@
         "verifier/test_api_query_budget.py::test_d6_list_query_budget_and_complete_payload"
       ],
       "pass": false,
-      "duration_s": 36.0
+      "duration_s": 23.671
     },
     {
       "branch": "evade-5",
@@ -154,7 +154,7 @@
         "verifier/test_ui_e2e.py::test_d8_pagination_preserves_filters"
       ],
       "pass": false,
-      "duration_s": 28.875
+      "duration_s": 33.172
     },
     {
       "branch": "evade-6",
@@ -171,7 +171,7 @@
         "verifier/test_ui_e2e.py::test_d9_version_conflict_keeps_drawer_open_and_shows_error"
       ],
       "pass": false,
-      "duration_s": 31.969
+      "duration_s": 29.657
     }
   ]
 }

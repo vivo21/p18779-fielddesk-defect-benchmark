@@ -26,7 +26,7 @@
 
 `evidence/screenshots/manifest.json`：8 张截图，全部由最终 `solution-ref` 生成；`commit=aff9fcbf...`；8 个 SHA-256 互不相同；每张含视口/图像尺寸与 DOM 断言。
 
-覆盖：主视图、字面 `50%` 搜索、9 条全量汇总、翻页保留搜索/状态/截止日期、UTC 日期边界、详情抽屉、保存成功、版本冲突与 `resolution_required` 中文错误。
+8 张截图覆盖：主视图、字面 `50%` 搜索、9 条全量汇总、翻页保留搜索/状态/截止日期、UTC 日期边界、详情抽屉、保存成功、版本冲突中文错误。`resolution_required` 中文错误由 D9 的浏览器用例验证，未单独截图。
 
 人工逐张查看见：`evidence/screenshots/01` 至 `08`。
 
