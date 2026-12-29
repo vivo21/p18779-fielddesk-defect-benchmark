@@ -1,4 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】delivering / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-6 / 2026-12-29
+
+> **分支角色：规避验证。** 本分支在 PATCH 失败时仍关闭抽屉并提示“工单已更新”；其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D9 的 `test_d9_version_conflict_keeps_drawer_open_and_shows_error`。
 
 # FieldDesk 现场派单台
 
