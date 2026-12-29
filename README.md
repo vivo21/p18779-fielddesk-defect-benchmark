@@ -175,7 +175,7 @@ python verifier\measure_query_budget.py --worktree ..\fielddesk-ref
 python verifier\validate_evidence.py
 ```
 
-该脚本核对：分支 SHA 与 README 一致、9 分支矩阵计数、8 张截图的哈希/尺寸、第三方清单数量与 UTF-8 编码、SQL 预算实测值。
+该脚本核对：分支 SHA 与 README 一致、11 分支矩阵计数、8 张截图的哈希/尺寸、第三方清单数量与 UTF-8 编码、SQL 预算实测值。
 
 ## 六、来源与许可
 

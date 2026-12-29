@@ -4,7 +4,8 @@
 
 - 审核轮次：第 2 轮（针对第 1 轮 fail 的两项放行漏洞与两项文档问题）
 - 公开审查分支：`review-p18779`
-- 受审代码/verifier 候选 commit：本文件所在提交（其完整 SHA 在独立复核完成后以仅文档提交回填）
+- 受审代码/verifier commit（独立复核对象）：`66bbccb149c2bb5592ad7ead14caa223b1655849`
+- 本审核记录写入的后续仅文档提交：与受审 commit 的差异仅文档（`README.md` 的 9→11 分支计数修正、本 `docs/REVIEW.md` 回填）
 - 审核方：独立审核 agent（只读审核；临时文件在审核方自己的目录）
 - 本轮 verifier：**33 条**
 - 分支：11 个（`workspace`、`solution-ref`、`alt-ref`、`evade-1`…`evade-8`）
@@ -68,4 +69,12 @@
 
 ## 4. 独立复核
 
-本轮独立复核由独立审核 agent 在候选 commit 上执行。复核命令、结论与最终 commit 回填见本节后续更新。
+独立审核 agent 在受审 commit `66bbccb149c2bb5592ad7ead14caa223b1655849` 上完成只读复核，结论：**可放行；代码/verifier 无阻塞缺陷**。
+
+复核事实：
+
+- 11 分支全量矩阵独立复跑，逐项与 `evidence/runs/*.json`、`evidence/branch-matrix.json` 的 commit 与 passed/failed 数一致：`workspace` 10/33、`solution-ref` 33/33、`alt-ref` 33/33、`evade-1` 31/33、`evade-2` 32/33、`evade-3` 31/33、`evade-4`/`evade-5`/`evade-6`/`evade-7`/`evade-8` 各 32/33。
+- D4：`solution-ref` 与 `alt-ref` 各 33/33，定向重跑 3/3 通过；`evade-7` 32/33，唯一失败 `test_d4_concurrent_same_version_is_atomic`，定向重跑 5/5 失败。
+- D7：`solution-ref` 与 `alt-ref` 各 33/33，定向重跑 3/3 通过；`evade-2` 32/33，定向重跑 3/3 失败；`evade-8` 32/33，定向重跑 3/3 失败。
+- 10 个补丁对 `workspace` 的 `git apply --check` 全部通过；`verifier/validate_evidence.py` 通过。
+- 复核方指出的剩余文档同步项（任务目录 `selfcheck.md`、`verifier/README.md` 的 evade-1..8、`README.md` 的 11 分支计数）已在本轮交接文件与后续仅文档提交中同步；未触及受审代码/verifier。

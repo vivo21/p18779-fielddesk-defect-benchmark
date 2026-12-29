@@ -16,7 +16,7 @@ python verifier\run.py --branch solution-ref --use-current-env
 - `--branch solution-ref`：0，33/33；
 - `--branch alt-ref`：0，33/33；
 - `--branch workspace`：1，10/33；
-- `--branch evade-1` 到 `evade-6`：1，各自只失败定向测试。
+- `--branch evade-1` 到 `evade-8`：1，各自只失败定向测试。
 
 ## 环境变量
 
