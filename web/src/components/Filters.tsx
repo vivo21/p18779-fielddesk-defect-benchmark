@@ -30,7 +30,7 @@ export default function Filters({
           value={search}
           maxLength={80}
           onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="搜索工单、客户或站点"
+          placeholder="搜索标题、工单编号或客户"
         />
       </label>
       <label className="field">
