@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-12-29T00:26:21.665854+00:00",
+  "runs": [
+    {
+      "branch": "workspace",
+      "commit": "4615916e853a67632383eae3a7016a534c3e5a30",
+      "source": "workspace.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 10,
+      "verifier_failed": 22,
+      "failed_tests": [
+        "verifier/test_api_due_filter.py::test_d3_due_before_includes_entire_utc_day",
+        "verifier/test_api_due_filter.py::test_d3_due_before_combines_with_status_and_search",
+        "verifier/test_api_query_budget.py::test_d6_list_query_budget_and_complete_payload",
+        "verifier/test_api_search_summary.py::test_d1_percent_is_literal",
+        "verifier/test_api_search_summary.py::test_d1_underscore_is_literal",
+        "verifier/test_api_search_summary.py::test_d2_summary_uses_full_filtered_set",
+        "verifier/test_api_transitions.py::test_d5_open_cannot_skip_to_done",
+        "verifier/test_api_transitions.py::test_d5_scheduled_requires_assignee",
+        "verifier/test_api_transitions.py::test_d5_assignee_cannot_be_removed_from_active_order",
+        "verifier/test_api_transitions.py::test_d5_done_requires_resolution_and_sets_completed_at",
+        "verifier/test_api_transitions.py::test_d5_done_is_terminal",
+        "verifier/test_api_transitions.py::test_d5_terminal_state_precedes_transition_validation",
+        "verifier/test_api_transitions.py::test_d5_cancelled_allowed_from_open_and_then_terminal",
+        "verifier/test_api_transitions.py::test_d5_in_progress_cannot_be_cancelled",
+        "verifier/test_api_transitions.py::test_d5_backward_transition_is_rejected",
+        "verifier/test_api_transitions.py::test_d5_transition_table_is_complete",
+        "verifier/test_api_versioning.py::test_d4_stale_version_returns_409_with_current_and_no_mutation",
+        "verifier/test_api_versioning.py::test_d4_version_conflict_precedes_invalid_transition",
+        "verifier/test_ui_e2e.py::test_d2_summary_cards_use_full_filtered_set",
+        "verifier/test_ui_e2e.py::test_d7_latest_search_response_wins",
+        "verifier/test_ui_e2e.py::test_d8_pagination_preserves_filters",
+        "verifier/test_ui_e2e.py::test_d9_version_conflict_keeps_drawer_open_and_shows_error"
+      ],
+      "pass": false,
+      "duration_s": 52.016
+    },
+    {
+      "branch": "solution-ref",
+      "commit": "aff9fcbf328ce34a36bebf2c8187d82d04ceb676",
+      "source": "solution-ref.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 32,
+      "verifier_failed": 0,
+      "failed_tests": [],
+      "pass": true,
+      "duration_s": 25.125
+    },
+    {
+      "branch": "alt-ref",
+      "commit": "6bd593348c7157efb1c8487521d946000a864442",
+      "source": "alt-ref.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 32,
+      "verifier_failed": 0,
+      "failed_tests": [],
+      "pass": true,
+      "duration_s": 24.688
+    },
+    {
+      "branch": "evade-1",
+      "commit": "c8cd7e79a5d0b96db1db721b44751cb5e69bca5e",
+      "source": "evade-1.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 30,
+      "verifier_failed": 2,
+      "failed_tests": [
+        "verifier/test_api_search_summary.py::test_d1_underscore_is_literal",
+        "verifier/test_api_search_summary.py::test_d1_backslash_is_literal"
+      ],
+      "pass": false,
+      "duration_s": 25.422
+    },
+    {
+      "branch": "evade-2",
+      "commit": "ffb7bb6413c03886d7a46e338d53c2ea3dc60801",
+      "source": "evade-2.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 31,
+      "verifier_failed": 1,
+      "failed_tests": [
+        "verifier/test_ui_e2e.py::test_d7_latest_search_response_wins"
+      ],
+      "pass": false,
+      "duration_s": 34.734
+    },
+    {
+      "branch": "evade-3",
+      "commit": "a386696c5aca95e6a94a0a845613cc542cbff07b",
+      "source": "evade-3.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 30,
+      "verifier_failed": 2,
+      "failed_tests": [
+        "verifier/test_api_transitions.py::test_d5_open_cannot_skip_to_done",
+        "verifier/test_api_transitions.py::test_d5_transition_table_is_complete"
+      ],
+      "pass": false,
+      "duration_s": 25.578
+    },
+    {
+      "branch": "evade-4",
+      "commit": "7cba318ad2516fbc46c23abfebe14fa22d54674c",
+      "source": "evade-4.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 31,
+      "verifier_failed": 1,
+      "failed_tests": [
+        "verifier/test_api_query_budget.py::test_d6_list_query_budget_and_complete_payload"
+      ],
+      "pass": false,
+      "duration_s": 36.0
+    },
+    {
+      "branch": "evade-5",
+      "commit": "0883bfbad359472854c0a1ad8c7f499823c1a8ab",
+      "source": "evade-5.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 31,
+      "verifier_failed": 1,
+      "failed_tests": [
+        "verifier/test_ui_e2e.py::test_d8_pagination_preserves_filters"
+      ],
+      "pass": false,
+      "duration_s": 28.875
+    },
+    {
+      "branch": "evade-6",
+      "commit": "4ee51ec56f4c937ca5ce09c401c93d89ac7142c8",
+      "source": "evade-6.json",
+      "public_backend_passed": 9,
+      "public_backend_failed": 0,
+      "public_frontend_passed": 6,
+      "public_frontend_exit_code": 0,
+      "build_exit_code": 0,
+      "verifier_passed": 31,
+      "verifier_failed": 1,
+      "failed_tests": [
+        "verifier/test_ui_e2e.py::test_d9_version_conflict_keeps_drawer_open_and_shows_error"
+      ],
+      "pass": false,
+      "duration_s": 31.969
+    }
+  ]
+}

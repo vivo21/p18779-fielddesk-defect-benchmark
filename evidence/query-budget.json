@@ -1,0 +1,42 @@
+{
+  "measured_at": "2026-12-29T00:07:00+00:00",
+  "method": "FastAPI TestClient + SQLAlchemy before_cursor_execute；先通过公开 POST 接口创建 50 条搜索专属工单，覆盖 6 名负责人，再统计一次 GET /api/work-orders?page_size=50 的真实 SQL 语句数",
+  "command": "python verifier/measure_query_budget.py --worktree <worktree>",
+  "orders_requested": 50,
+  "unique_assignees": 6,
+  "budget": 5,
+  "results": [
+    {
+      "branch": "workspace",
+      "commit": "4615916e853a67632383eae3a7016a534c3e5a30",
+      "items_returned": 50,
+      "summary_total": 50,
+      "sql_statements": 8,
+      "within_budget": false
+    },
+    {
+      "branch": "solution-ref",
+      "commit": "aff9fcbf328ce34a36bebf2c8187d82d04ceb676",
+      "items_returned": 50,
+      "summary_total": 50,
+      "sql_statements": 3,
+      "within_budget": true
+    },
+    {
+      "branch": "alt-ref",
+      "commit": "6bd593348c7157efb1c8487521d946000a864442",
+      "items_returned": 50,
+      "summary_total": 50,
+      "sql_statements": 4,
+      "within_budget": true
+    },
+    {
+      "branch": "evade-4",
+      "commit": "7cba318ad2516fbc46c23abfebe14fa22d54674c",
+      "items_returned": 50,
+      "summary_total": 50,
+      "sql_statements": 8,
+      "within_budget": false
+    }
+  ]
+}

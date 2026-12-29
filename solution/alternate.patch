@@ -1,0 +1,243 @@
+diff --git a/backend/fielddesk/services.py b/backend/fielddesk/services.py
+index 35532e6..522e536 100644
+--- a/backend/fielddesk/services.py
++++ b/backend/fielddesk/services.py
+@@ -2,12 +2,12 @@
+ 
+ from __future__ import annotations
+ 
+-import math
+ import uuid
+ from datetime import date, datetime, time, timedelta
+ from typing import Optional, Sequence
+ 
+-from sqlalchemy import func, or_, select
++from sqlalchemy import func, or_, select, update
++from sqlalchemy.orm import joinedload
+ from sqlalchemy.orm import Session
+ 
+ from .models import Technician, WorkOrder
+@@ -15,6 +15,13 @@ from .schemas import WorkOrderCreate, WorkOrderPatch, WorkOrderStatus
+ from .timeutil import utcnow_naive
+ 
+ STATUS_KEYS: tuple[str, ...] = tuple(item.value for item in WorkOrderStatus)
++TRANSITIONS = {
++    WorkOrderStatus.OPEN.value: ["scheduled", "cancelled"],
++    WorkOrderStatus.SCHEDULED.value: ["in_progress", "cancelled"],
++    WorkOrderStatus.IN_PROGRESS.value: ["done"],
++    WorkOrderStatus.DONE.value: [],
++    WorkOrderStatus.CANCELLED.value: [],
++}
+ 
+ 
+ class ServiceError(Exception):
+@@ -40,19 +47,23 @@ def _filters(
+ ) -> list:
+     conditions = []
+     if search and search.strip():
+-        pattern = f"%{search.strip()}%"
++        term = search.strip()
++        escaped = (
++            term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
++        )
++        pattern = f"%{escaped}%"
+         conditions.append(
+             or_(
+-                WorkOrder.title.ilike(pattern),
+-                WorkOrder.reference.ilike(pattern),
+-                WorkOrder.customer.ilike(pattern),
++                WorkOrder.title.ilike(pattern, escape="\\"),
++                WorkOrder.reference.ilike(pattern, escape="\\"),
++                WorkOrder.customer.ilike(pattern, escape="\\"),
+             )
+         )
+     if status is not None:
+         conditions.append(WorkOrder.status == status.value)
+     if due_before is not None:
+-        cutoff = datetime.combine(due_before, time.min)
+-        conditions.append(WorkOrder.due_at <= cutoff)
++        after_day = datetime.combine(due_before + timedelta(days=1), time.min)
++        conditions.append(WorkOrder.due_at < after_day)
+     return conditions
+ 
+ 
+@@ -69,25 +80,32 @@ def list_work_orders(
+     total = session.scalar(
+         select(func.count()).select_from(WorkOrder).where(*conditions)
+     ) or 0
++    grouped = session.execute(
++        select(WorkOrder.status, func.count())
++        .where(*conditions)
++        .group_by(WorkOrder.status)
++    ).all()
++    by_status = {key: 0 for key in STATUS_KEYS}
++    for row_status, row_count in grouped:
++        by_status[row_status] = int(row_count)
++    unassigned = session.scalar(
++        select(func.count())
++        .select_from(WorkOrder)
++        .where(*conditions, WorkOrder.assignee_id.is_(None))
++    ) or 0
+     statement = (
+         select(WorkOrder)
++        .options(joinedload(WorkOrder.assignee))
+         .where(*conditions)
+         .order_by(WorkOrder.priority.desc(), WorkOrder.due_at.asc(), WorkOrder.id.asc())
+         .offset((page - 1) * page_size)
+         .limit(page_size)
+     )
+     items = list(session.scalars(statement).all())
+-
+-    by_status = {key: 0 for key in STATUS_KEYS}
+-    unassigned = 0
+-    for item in items:
+-        by_status[item.status] += 1
+-        if item.assignee_id is None:
+-            unassigned += 1
+     summary = {
+-        "total": len(items),
++        "total": total,
+         "by_status": by_status,
+-        "unassigned": unassigned,
++        "unassigned": int(unassigned),
+     }
+     return items, total, summary
+ 
+@@ -131,16 +149,51 @@ def update_work_order(session: Session, order_id: int, payload: WorkOrderPatch)
+     order = session.get(WorkOrder, order_id)
+     if order is None:
+         raise ServiceError(404, "not_found")
++    if payload.version != order.version:
++        raise ServiceError(409, "version_conflict", current=order)
++    if order.status in {WorkOrderStatus.DONE.value, WorkOrderStatus.CANCELLED.value}:
++        raise ServiceError(409, "terminal_state", current=order)
++
+     changes = payload.model_dump(exclude_unset=True)
+     changes.pop("version", None)
+     if "assignee_id" in changes:
+         _require_technician(session, changes["assignee_id"])
+-    for key, value in changes.items():
+-        if key == "status" and value is not None:
+-            value = WorkOrderStatus(value).value
+-        setattr(order, key, value)
+-    order.updated_at = utcnow_naive()
+-    order.version += 1
++
++    target_status = (
++        WorkOrderStatus(changes["status"]).value
++        if changes.get("status") is not None
++        else order.status
++    )
++    if target_status != order.status and target_status not in TRANSITIONS[order.status]:
++        raise ServiceError(409, "invalid_transition", current=order)
++
++    target_assignee = changes.get("assignee_id", order.assignee_id)
++    target_resolution = changes.get("resolution", order.resolution)
++    if target_status in {"scheduled", "in_progress", "done"} and target_assignee is None:
++        raise ServiceError(409, "assignee_required", current=order)
++    if target_status == "done":
++        if target_resolution is None or not target_resolution.strip():
++            raise ServiceError(409, "resolution_required", current=order)
++
++    now = utcnow_naive()
++    values = dict(changes)
++    if "status" in values:
++        values["status"] = target_status
++    values["updated_at"] = now
++    if target_status == "done":
++        values["completed_at"] = now
++    result = session.execute(
++        update(WorkOrder)
++        .where(WorkOrder.id == order_id, WorkOrder.version == payload.version)
++        .values(**values, version=WorkOrder.version + 1)
++    )
++    if result.rowcount != 1:
++        session.rollback()
++        current = session.get(WorkOrder, order_id)
++        raise ServiceError(409, "version_conflict", current=current)
+     session.commit()
+-    session.refresh(order)
+-    return order
++    updated = session.get(WorkOrder, order_id)
++    if updated is None:
++        raise ServiceError(404, "not_found")
++    session.refresh(updated)
++    return updated
+diff --git a/web/src/App.tsx b/web/src/App.tsx
+index e4d1980..6d7aeaa 100644
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useMemo, useState } from "react";
++import { useEffect, useMemo, useRef, useState } from "react";
+ import { fetchWorkOrders } from "./api";
+ import Filters from "./components/Filters";
+ import SummaryCards from "./components/SummaryCards";
+@@ -36,8 +36,11 @@ export default function App() {
+   const [selectedId, setSelectedId] = useState<number | null>(null);
+   const [toast, setToast] = useState("");
+   const [refreshKey, setRefreshKey] = useState(0);
++  const requestSequence = useRef(0);
+ 
+   useEffect(() => {
++    const sequence = requestSequence.current + 1;
++    requestSequence.current = sequence;
+     setLoading(true);
+     setError("");
+     fetchWorkOrders({
+@@ -48,10 +51,16 @@ export default function App() {
+       page_size: pageSize,
+     })
+       .then((result) => {
++        if (sequence !== requestSequence.current) {
++          return;
++        }
+         setData(result);
+         setLoading(false);
+       })
+       .catch(() => {
++        if (sequence !== requestSequence.current) {
++          return;
++        }
+         setError(LOAD_ERROR);
+         setLoading(false);
+       });
+@@ -73,9 +82,6 @@ export default function App() {
+       return;
+     }
+     setPage(next);
+-    setSearch("");
+-    setStatus("");
+-    setDueBefore("");
+   }
+ 
+   function handleSaved(_updated: WorkOrder) {
+diff --git a/web/src/components/WorkOrderDrawer.tsx b/web/src/components/WorkOrderDrawer.tsx
+index d5c64f4..46a7ad7 100644
+--- a/web/src/components/WorkOrderDrawer.tsx
++++ b/web/src/components/WorkOrderDrawer.tsx
+@@ -110,10 +110,21 @@ export default function WorkOrderDrawer({
+       });
+       setSaving(false);
+       onSaved(updated);
+-    } catch {
++    } catch (error) {
+       setSaving(false);
+-      setSaveError("");
+-      onSaved(detail);
++      if (error instanceof ApiError) {
++        setSaveError(errorMessage(error.detail));
++        if (error.status === 409) {
++          try {
++            const latest = await fetchWorkOrder(detail.id);
++            applyDetail(latest);
++          } catch {
++            setSaveError(errorMessage("not_found"));
++          }
++        }
++      } else {
++        setSaveError(GENERIC_ERROR);
++      }
+     }
+   }
+ 
