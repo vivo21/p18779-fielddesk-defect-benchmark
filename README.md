@@ -1,4 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】delivering / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-1 / 2026-12-29
+
+> **分支角色：规避验证。** 本分支故意只转义 `%`，保留 `_` 与反斜杠的通配行为；其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D1 的 `test_d1_underscore_is_literal` 与 `test_d1_backslash_is_literal`。
 
 # FieldDesk 现场派单台
 
