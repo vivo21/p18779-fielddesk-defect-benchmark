@@ -1,4 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】delivering / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-4 / 2026-12-29
+
+> **分支角色：规避验证。** 本分支去掉 `selectinload`、保留负责人 N+1 查询；其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D6 的 `test_d6_list_query_budget_and_complete_payload`。
 
 # FieldDesk 现场派单台
 
