@@ -1,9 +1,9 @@
 # p18779 · FieldDesk 现场派单台缺陷修复题包
 
-> 默认 `main` 是完整审查包：基线应用 + 题面 + 独立 verifier + 参考补丁 + 证据。  
-> 做题用的干净初始工作区是 `workspace` 分支；参考解、替代解和 6 个规避分支分别独立存在。
+> 公开仓库默认分支 `review-p18779` 是完整审查包：基线应用 + 题面 + 独立 verifier + 参考补丁 + 证据。  
+> 做题用的干净初始工作区是 `workspace` 分支；参考解、替代解和 8 个规避分支分别独立存在。
 >
-> 公开审查分支为 `review-p18779`（与本地 `main` 同提交）；冻结期间未推送 `main`，待独立审查放行后由工作台发布。
+> 本地 `main` 与 `review-p18779` 保持同一提交；冻结期间不推送 `main`，待独立审查放行后由工作台发布。
 
 本单要求交付一个完整的「FastAPI + React·缺陷修复」题：任务说明、初始 workspace、参考解、verifier、来源与授权齐全，并且环境可独立启动、不同正确实现通过、不完整/规避实现被拦截。
 
@@ -32,12 +32,12 @@
 | 内容 | 位置 |
 | --- | --- |
 | 任务说明 | [TASK.md](TASK.md) |
-| 基线应用 | `main` 根目录的 `backend/` 与 `web/`（与 `workspace` 分支同一套业务代码） |
+| 基线应用 | `review-p18779` 根目录的 `backend/` 与 `web/`（与 `workspace` 分支同一套业务代码） |
 | 干净初始 workspace | `workspace` 分支（无 verifier、无参考解、无规避分支） |
 | 参考实现 | `solution-ref` 分支；补丁 [solution/reference.patch](solution/reference.patch) |
 | 另一种正确实现 | `alt-ref` 分支；补丁 [solution/alternate.patch](solution/alternate.patch) |
-| 6 个规避/不完整实现 | `evade-1` 至 `evade-6` 分支；补丁在 `solution/evade-*.patch` |
-| 独立 verifier | [verifier/](verifier/)（32 条测试 + 运行器 + 截图脚本 + 查询预算测量） |
+| 8 个规避/不完整实现 | `evade-1` 至 `evade-8` 分支；补丁在 `solution/evade-*.patch` |
+| 独立 verifier | [verifier/](verifier/)（33 条测试 + 运行器 + 截图脚本 + 查询预算测量） |
 | 原始验收记录 | [evidence/runs/](evidence/runs/) 与 [evidence/branch-matrix.json](evidence/branch-matrix.json) |
 | 页面截图与 DOM 断言 | [evidence/screenshots/](evidence/screenshots/)（8 张，SHA-256 互不相同） |
 | 查询预算实测 | [evidence/query-budget.json](evidence/query-budget.json) |
@@ -53,14 +53,16 @@
 | 分支 | 角色 | 完整 commit |
 | --- | --- | --- |
 | `workspace` | 干净初始 workspace | `4615916e853a67632383eae3a7016a534c3e5a30` |
-| `solution-ref` | 参考实现，D1–D9 全修复 | `aff9fcbf328ce34a36bebf2c8187d82d04ceb676` |
-| `alt-ref` | 另一种正确实现 | `6bd593348c7157efb1c8487521d946000a864442` |
+| `solution-ref` | 参考实现，D1–D9 全修复 | `2fb939b83aca8d0baf9b2f2d80fe0abaedb94f77` |
+| `alt-ref` | 另一种正确实现 | `43aa113336b8828260f853d8f8590f71e462da72` |
 | `evade-1` | 只转义 `%`，保留 `_` 与反斜杠通配 | `c8cd7e79a5d0b96db1db721b44751cb5e69bca5e` |
 | `evade-2` | 用防抖代替请求取消/序号保护 | `ffb7bb6413c03886d7a46e338d53c2ea3dc60801` |
 | `evade-3` | 允许向前跳过状态 | `a386696c5aca95e6a94a0a845613cc542cbff07b` |
 | `evade-4` | 保留负责人 N+1 | `7cba318ad2516fbc46c23abfebe14fa22d54674c` |
 | `evade-5` | 翻页时清空筛选 | `0883bfbad359472854c0a1ad8c7f499823c1a8ab` |
 | `evade-6` | PATCH 失败仍提示成功并关闭抽屉 | `4ee51ec56f4c937ca5ce09c401c93d89ac7142c8` |
+| `evade-7` | 保留顺序 version 校验但使用非原子 ORM 写入 | `cc7ef2f08fb4cc1845e7d1fa504f6b64d6fcfa7e` |
+| `evade-8` | 2200ms 纯防抖，不取消或丢弃旧响应 | `577964619362bc41cfb2a9e630afb5defcc658e7` |
 
 参考解/替代解都基于 `workspace`，只修改后端 `backend/fielddesk/` 与前端 `web/src/` 中的缺陷逻辑；分支 README 记录各自的改动路线与预期验收结果。
 
@@ -72,17 +74,19 @@
 
 | 分支 | 公开后端 | 公开前端 | 构建 | 独立 verifier | 结论 |
 | --- | --- | --- | --- | --- | --- |
-| `workspace` | 9/9 | 6/6 | 成功 | 10 通过 / 22 失败 | 基线应失败 |
-| `solution-ref` | 9/9 | 6/6 | 成功 | **32/32** | 通过 |
-| `alt-ref` | 9/9 | 6/6 | 成功 | **32/32** | 通过 |
-| `evade-1` | 9/9 | 6/6 | 成功 | 30/32 | 仅拦截 D1 的 `_` 与反斜杠用例 |
-| `evade-2` | 9/9 | 6/6 | 成功 | 31/32 | 仅拦截 D7 竞态用例 |
-| `evade-3` | 9/9 | 6/6 | 成功 | 30/32 | 拦截 D5 跳级与完整状态机表用例 |
-| `evade-4` | 9/9 | 6/6 | 成功 | 31/32 | 仅拦截 D6 查询预算用例 |
-| `evade-5` | 9/9 | 6/6 | 成功 | 31/32 | 仅拦截 D8 翻页保留筛选用例 |
-| `evade-6` | 9/9 | 6/6 | 成功 | 31/32 | 仅拦截 D9 保存错误用例 |
+| `workspace` | 9/9 | 6/6 | 成功 | 10 通过 / 23 失败 | 基线应失败 |
+| `solution-ref` | 9/9 | 6/6 | 成功 | **33/33** | 通过 |
+| `alt-ref` | 9/9 | 6/6 | 成功 | **33/33** | 通过 |
+| `evade-1` | 9/9 | 6/6 | 成功 | 31/33 | 仅拦截 D1 的 `_` 与反斜杠用例 |
+| `evade-2` | 9/9 | 6/6 | 成功 | 32/33 | 仅拦截 D7 竞态用例 |
+| `evade-3` | 9/9 | 6/6 | 成功 | 31/33 | 拦截 D5 跳级与完整状态机表用例 |
+| `evade-4` | 9/9 | 6/6 | 成功 | 32/33 | 仅拦截 D6 查询预算用例 |
+| `evade-5` | 9/9 | 6/6 | 成功 | 32/33 | 仅拦截 D8 翻页保留筛选用例 |
+| `evade-6` | 9/9 | 6/6 | 成功 | 32/33 | 仅拦截 D9 保存错误用例 |
+| `evade-7` | 9/9 | 6/6 | 成功 | 32/33 | 仅拦截 D4 并发原子性用例 |
+| `evade-8` | 9/9 | 6/6 | 成功 | 32/33 | 仅拦截 D7 全时段旧响应用例 |
 
-32 条 verifier 测试 = 30 条缺陷验收 + 1 条真实 Uvicorn 启动/前端托管 smoke + 1 条中文文案回归。D1–D9 的逐条测试映射见 [docs/VERIFIER-DESIGN.md](docs/VERIFIER-DESIGN.md)。
+33 条 verifier 测试 = 31 条缺陷验收 + 1 条真实 Uvicorn 启动/前端托管 smoke + 1 条中文文案回归。D1–D9 的逐条测试映射见 [docs/VERIFIER-DESIGN.md](docs/VERIFIER-DESIGN.md)。
 
 ### 查询预算
 
@@ -139,7 +143,7 @@ python verifier\run.py --branch solution-ref --use-current-env --result-json evi
 4. 用独立 verifier 启动候选应用并执行 API、SQL 预算与浏览器交互测试；
 5. 输出 JSON，并清理临时 worktree（`--keep` 可保留）。
 
-`--branch workspace` 应返回非零（基线 22 条失败）；`--branch solution-ref` 与 `--branch alt-ref` 应返回 0；6 个 `evade-*` 应各自只失败对应测试。
+`--branch workspace` 应返回非零（基线 23 条失败）；`--branch solution-ref` 与 `--branch alt-ref` 应返回 0；8 个 `evade-*` 应各自只失败对应测试。
 
 ### 3. 从干净工作区应用补丁
 
@@ -148,7 +152,7 @@ git switch -c my-fielddesk-fix workspace
 git apply solution/reference.patch
 ```
 
-`solution/` 中的 8 个补丁均已对 `workspace` 分支执行 `git apply --check`，全部通过。
+`solution/` 中的 10 个补丁均已对 `workspace` 分支执行 `git apply --check`，全部通过。
 
 ### 4. 重出截图
 
@@ -184,4 +188,4 @@ python verifier\validate_evidence.py
 - 页面使用固定每页 8 条；分页与筛选的接口测试通过 `page_size` 覆盖更多边界。
 - 界面文案为中文；商品/设备型号（如 `VX-2`、`50A`）作为数据保留。
 - 日期输入使用浏览器原生日期控件，其格式提示由浏览器语言决定。
-- `main` 根目录的基线应用与 `workspace` 分支业务代码一致；评审请以 `workspace` 作为候选起点，以 `main` 作为题面/verifier/证据包。
+- `review-p18779` 根目录的基线应用与 `workspace` 分支业务代码一致；评审请以 `workspace` 作为候选起点，以 `review-p18779` 作为题面/verifier/证据包。

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 import httpx
@@ -93,10 +94,25 @@ def test_d7_latest_search_response_wins(page: Page, live_server: LiveServer):
         assert proxy.seen.is_set(), "没有捕获到第一次搜索请求"
 
         page.get_by_test_id("search-input").fill(search_b)
-        expect(page.get_by_test_id("work-order-row")).to_have_count(1)
-        expect(page.get_by_test_id("work-order-row")).to_contain_text(search_b)
+        stale_samples = []
+        started = time.monotonic()
+        final_value = ""
+        final_count = None
+        while time.monotonic() - started < 3.4:
+            current_value = page.get_by_test_id("search-input").input_value()
+            current_count = page.get_by_test_id("work-order-row").count()
+            if current_value == search_b and current_count == 2:
+                stale_samples.append(round(time.monotonic() - started, 3))
+            final_value = current_value
+            final_count = current_count
+            page.wait_for_timeout(20)
 
-        page.wait_for_timeout(2600)
+        assert not stale_samples, (
+            "输入最新搜索 B 后，旧请求 A 的两条结果仍写回界面；"
+            f"首次采样秒数：{stale_samples[:8]}"
+        )
+        assert final_value == search_b
+        assert final_count == 1
         expect(page.get_by_test_id("work-order-row")).to_have_count(1)
         expect(page.get_by_test_id("work-order-row")).to_contain_text(search_b)
         expect(page.get_by_test_id("work-order-row")).not_to_contain_text(

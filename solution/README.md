@@ -4,14 +4,16 @@
 
 | 补丁 | 对应分支 | 角色 | 独立 verifier 结果 |
 | --- | --- | --- | --- |
-| `reference.patch` | `solution-ref` | 参考实现，D1–D9 全修复 | 32/32 |
-| `alternate.patch` | `alt-ref` | 另一种正确实现 | 32/32 |
-| `evade-1.patch` | `evade-1` | 只转义 `%`，`_` 与反斜杠仍为通配 | 30/32，拦截 D1 的 `_` 与反斜杠 |
-| `evade-2.patch` | `evade-2` | 防抖代替请求取消/序号保护 | 31/32，拦截 D7 |
-| `evade-3.patch` | `evade-3` | 允许 `open`/`scheduled` 向前跳过状态 | 30/32，拦截 D5 |
-| `evade-4.patch` | `evade-4` | 保持负责人 N+1 查询 | 31/32，拦截 D6 |
-| `evade-5.patch` | `evade-5` | 翻页时清空筛选 | 31/32，拦截 D8 |
-| `evade-6.patch` | `evade-6` | PATCH 失败仍提示成功并关闭抽屉 | 31/32，拦截 D9 |
+| `reference.patch` | `solution-ref` | 参考实现，D1–D9 全修复 | 33/33 |
+| `alternate.patch` | `alt-ref` | 另一种正确实现 | 33/33 |
+| `evade-1.patch` | `evade-1` | 只转义 `%`，`_` 与反斜杠仍为通配 | 31/33，拦截 D1 的 `_` 与反斜杠 |
+| `evade-2.patch` | `evade-2` | 防抖代替请求取消/序号保护 | 32/33，拦截 D7 |
+| `evade-3.patch` | `evade-3` | 允许 `open`/`scheduled` 向前跳过状态 | 31/33，拦截 D5 |
+| `evade-4.patch` | `evade-4` | 保持负责人 N+1 查询 | 32/33，拦截 D6 |
+| `evade-5.patch` | `evade-5` | 翻页时清空筛选 | 32/33，拦截 D8 |
+| `evade-6.patch` | `evade-6` | PATCH 失败仍提示成功并关闭抽屉 | 32/33，拦截 D9 |
+| `evade-7.patch` | `evade-7` | 顺序 version 校验 + 非原子 ORM 写入 | 32/33，拦截 D4 并发原子性 |
+| `evade-8.patch` | `evade-8` | 2200ms 纯防抖、旧响应不取消/不丢弃 | 32/33，拦截 D7 全时段旧 DOM |
 
 ## 应用
 

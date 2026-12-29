@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T00:28:05.658897+00:00",
+  "generated_at": "2026-12-29T01:22:07.824857+00:00",
   "worktree": "D:\\ClawHunt\\.workbuddy\\clawhunt-workbench\\tasks\\p18779\\wt-solution-ref",
-  "commit": "aff9fcbf328ce34a36bebf2c8187d82d04ceb676",
+  "commit": "2fb939b83aca8d0baf9b2f2d80fe0abaedb94f77",
   "browser": "Microsoft Edge (Chromium), headless",
   "viewport": {
     "width": 1440,
@@ -65,7 +65,7 @@
         "height": 1193
       },
       "full_page": true,
-      "sha256": "745135c640e429db8adc9b18ee89f71b02ae5bd533f65a736f955d8ef3d6e934",
+      "sha256": "1e55e05b53389c204ab97dd9f6d9bcc6d39eeb7c57186f81822766b913a61578",
       "dom_assertions": {
         "search_token": "证据汇总九条",
         "summary_total": "全部工单9",
@@ -87,7 +87,7 @@
         "height": 900
       },
       "full_page": true,
-      "sha256": "56057d2befdbce0028bc845fb58abe1c62dd7eba6646e1afafcf8f75df54d39d",
+      "sha256": "6d060b390a5872bb3066db98c05f889438a211c370b6fd31fc6e9b3b565edaef",
       "dom_assertions": {
         "search_value_preserved": "证据汇总九条",
         "status_value_preserved": "open",
@@ -131,7 +131,7 @@
         "height": 900
       },
       "full_page": false,
-      "sha256": "1445860c0bebd029cb74b7095850e54c62e17ab525292e342d3e6f9584ffd9c2",
+      "sha256": "bf5e6a7bb8e5581c633739629f1976b5170e50c71e0a0ba81e55ba517e883bbe",
       "dom_assertions": {
         "drawer": "visible",
         "reference": "工单-1003",
@@ -174,7 +174,7 @@
         "height": 900
       },
       "full_page": false,
-      "sha256": "7d3761039792ea9db8f307958561c0d518dba68003077740cb2b9d6d648cd745",
+      "sha256": "c467c5240d599a0f6a24ee13243465c5f978c73d4969f0fd4f83db297efb29e2",
       "dom_assertions": {
         "drawer": "visible",
         "error": "工单已被其他人更新，请重新加载后再试。",

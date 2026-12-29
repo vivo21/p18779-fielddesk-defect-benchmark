@@ -14,10 +14,10 @@
 | --- | --- | --- |
 | 任务说明 | [TASK.md](../TASK.md)：背景、技术栈、API 契约、9 个缺陷、状态机、验收钩子、完成条件 | 有 |
 | 初始 workspace | `workspace` 分支 `4615916e853a67632383eae3a7016a534c3e5a30`：FastAPI + React 可运行基线、24 条虚构工单、9 条公开后端测试、6 条公开前端测试 | 有 |
-| 参考解 | `solution-ref` 分支 `aff9fcbf328ce34a36bebf2c8187d82d04ceb676`；[solution/reference.patch](../solution/reference.patch)；[docs/BRANCHES.md](BRANCHES.md) | 有 |
-| 替代正确解 | `alt-ref` 分支 `6bd593348c7157efb1c8487521d946000a864442`；[solution/alternate.patch](../solution/alternate.patch) | 有 |
-| verifier | [verifier/](../verifier/)：32 条测试、运行器、截图脚本、查询预算测量、结果汇总；设计说明 [docs/VERIFIER-DESIGN.md](VERIFIER-DESIGN.md) | 有 |
-| 规避验证 | `evade-1` 至 `evade-6` 六个分支及补丁；每个只失败定向测试 | 有 |
+| 参考解 | `solution-ref` 分支 `2fb939b83aca8d0baf9b2f2d80fe0abaedb94f77`；[solution/reference.patch](../solution/reference.patch)；[docs/BRANCHES.md](BRANCHES.md) | 有 |
+| 替代正确解 | `alt-ref` 分支 `43aa113336b8828260f853d8f8590f71e462da72`；[solution/alternate.patch](../solution/alternate.patch) | 有 |
+| verifier | [verifier/](../verifier/)：33 条测试、运行器、截图脚本、查询预算测量、结果汇总；设计说明 [docs/VERIFIER-DESIGN.md](VERIFIER-DESIGN.md) | 有 |
+| 规避验证 | `evade-1` 至 `evade-8` 八个分支及补丁；每个只失败定向测试 | 有 |
 
 ## AC2 · 独立启动与稳定复现
 
@@ -38,7 +38,7 @@
 - D1：4 条 API 测试（`%`、`_`、反斜杠、大小写/客户字段/去空白）。
 - D2：4 条 API + 1 条浏览器测试（全量汇总、空态、状态筛选、稳定分页、页面卡片）。
 - D3：2 条 UTC 日期边界测试。
-- D4：4 条版本冲突/优先级/版本递增/缺参测试。
+- D4：5 条版本冲突/优先级/版本递增/缺参测试 + 真实 Uvicorn 双线程同版本并发原子性测试。
 - D5：11 条状态机、完整流转表、终态、负责人、处理结果、`completed_at` 测试。
 - D6：1 条真实 SQL 计数测试 + 独立四分支测量。
 - D7–D9：3 条 Playwright 浏览器交互测试。
@@ -53,13 +53,13 @@
 ### 性能与交互
 
 - **性能**：`test_d6_list_query_budget_and_complete_payload` 在 SQLAlchemy 引擎上统计真实 SQL，50 条数据覆盖 6 名负责人，预算 ≤5。实测 `workspace=8`、`solution-ref=3`、`alt-ref=4`、`evade-4=8`。
-- **交互**：Playwright + Edge 在真实页面验证 D2、D7、D8、D9；D7 使用网络层延迟代理，不使用页面内伪造延迟。
+- **交互**：Playwright + Edge 在真实页面验证 D2、D7、D8、D9；D7 使用网络层延迟代理，不使用页面内伪造延迟；在输入最新搜索 B 后的整个 3.4 秒窗口内每约 20 毫秒采样 DOM，旧请求 A 的两条结果一旦在搜索框为 B 时出现即失败。
 
 ### 独立设计复核
 
 - 期望值按 `TASK.md` 人工写成字面值，未用实现生成 golden。
 - 每个失败路径之后回读数据库状态，确认没有写入。
-- 两类正确实现与六个定向规避分支实际运行，结果见 [docs/BRANCHES.md](BRANCHES.md)。
+- 两类正确实现与八个定向规避分支实际运行，结果见 [docs/BRANCHES.md](BRANCHES.md)。
 - 独立审核记录见 [docs/REVIEW.md](REVIEW.md)。
 
 ## AC4 · 规避失败、不同正确实现通过
@@ -68,15 +68,17 @@
 
 | 类别 | 分支 | 结果 |
 | --- | --- | --- |
-| 基线 | `workspace` | 合并公开测试全过但 verifier 仅 10/32（22 失败） |
-| 正确实现 A | `solution-ref` | 32/32 |
-| 正确实现 B | `alt-ref` | 32/32（不同检索转义、汇总查询、关联加载、竞态保护与冲突刷新路线） |
-| 规避 1 | `evade-1` | 30/32，仅 D1 的 `_`/反斜杠失败 |
-| 规避 2 | `evade-2` | 31/32，仅 D7 失败 |
-| 规避 3 | `evade-3` | 30/32，仅 D5 跳级与完整状态机表失败 |
-| 规避 4 | `evade-4` | 31/32，仅 D6 失败 |
-| 规避 5 | `evade-5` | 31/32，仅 D8 失败 |
-| 规避 6 | `evade-6` | 31/32，仅 D9 失败 |
+| 基线 | `workspace` | 合并公开测试全过但 verifier 仅 10/33（23 失败） |
+| 正确实现 A | `solution-ref` | 33/33 |
+| 正确实现 B | `alt-ref` | 33/33（不同检索转义、汇总查询、关联加载、竞态保护与冲突刷新路线） |
+| 规避 1 | `evade-1` | 31/33，仅 D1 的 `_`/反斜杠失败 |
+| 规避 2 | `evade-2` | 32/33，仅 D7 失败 |
+| 规避 3 | `evade-3` | 31/33，仅 D5 跳级与完整状态机表失败 |
+| 规避 4 | `evade-4` | 32/33，仅 D6 失败 |
+| 规避 5 | `evade-5` | 32/33，仅 D8 失败 |
+| 规避 6 | `evade-6` | 32/33，仅 D9 失败 |
+| 规避 7 | `evade-7` | 32/33，仅 D4 并发原子性失败 |
+| 规避 8 | `evade-8` | 32/33，仅 D7 全时段旧响应失败 |
 
 原始输出：[evidence/runs/](../evidence/runs/)；矩阵：[evidence/branch-matrix.json](../evidence/branch-matrix.json)。
 

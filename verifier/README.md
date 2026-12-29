@@ -1,6 +1,6 @@
 # 独立 verifier 使用说明
 
-`verifier/` 位于审查包 `main` 分支；候选的干净初始工作区在 `workspace` 分支。verifier 的测试文件不需要放进候选分支，运行器会把候选分支检出到临时 worktree，再以 `FIELDDESK_WORKTREE` 指向它。
+`verifier/` 位于公开审查分支 `review-p18779`（公开仓库默认分支）；候选的干净初始工作区在 `workspace` 分支。verifier 的测试文件不需要放进候选分支，运行器会把候选分支检出到临时 worktree，再以 `FIELDDESK_WORKTREE` 指向它。
 
 ## 一条命令验收
 
@@ -9,13 +9,13 @@ python -m pip install -r backend\requirements-dev.txt -r verifier\requirements.t
 python verifier\run.py --branch solution-ref --use-current-env
 ```
 
-`run.py` 会安装前端依赖、执行 `pnpm build`、运行 9 条公开后端测试、6 条公开前端测试与 32 条独立 verifier 测试，最后打印 JSON 摘要。`--result-json <path>` 可保存完整原始输出。
+`run.py` 会安装前端依赖、执行 `pnpm build`、运行 9 条公开后端测试、6 条公开前端测试与 33 条独立 verifier 测试，最后打印 JSON 摘要。`--result-json <path>` 可保存完整原始输出。
 
 预期退出码：
 
-- `--branch solution-ref`：0，32/32；
-- `--branch alt-ref`：0，32/32；
-- `--branch workspace`：1，10/32；
+- `--branch solution-ref`：0，33/33；
+- `--branch alt-ref`：0，33/33；
+- `--branch workspace`：1，10/33；
 - `--branch evade-1` 到 `evade-6`：1，各自只失败定向测试。
 
 ## 环境变量

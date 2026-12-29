@@ -12,15 +12,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    "workspace": (10, 22),
-    "solution-ref": (32, 0),
-    "alt-ref": (32, 0),
-    "evade-1": (30, 2),
-    "evade-2": (31, 1),
-    "evade-3": (30, 2),
-    "evade-4": (31, 1),
-    "evade-5": (31, 1),
-    "evade-6": (31, 1),
+    "workspace": (10, 23),
+    "solution-ref": (33, 0),
+    "alt-ref": (33, 0),
+    "evade-1": (31, 2),
+    "evade-2": (32, 1),
+    "evade-3": (31, 2),
+    "evade-4": (32, 1),
+    "evade-5": (32, 1),
+    "evade-6": (32, 1),
+    "evade-7": (32, 1),
+    "evade-8": (32, 1),
 }
 
 
@@ -105,7 +107,7 @@ def main() -> int:
 
     summary = {
         "branches": branches,
-        "matrix": "9 branches consistent",
+        "matrix": "11 branches consistent",
         "screenshots": 8,
         "unique_sha256": 8,
         "query_budget": measured,
