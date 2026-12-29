@@ -193,18 +193,9 @@ def update_work_order(session: Session, order_id: int, payload: WorkOrderPatch) 
     values["updated_at"] = now
     if new_status == WorkOrderStatus.DONE.value:
         values["completed_at"] = now
-    result = session.execute(
-        update(WorkOrder)
-        .where(WorkOrder.id == order_id, WorkOrder.version == payload.version)
-        .values(**values, version=WorkOrder.version + 1)
-    )
-    if result.rowcount != 1:
-        session.rollback()
-        current = session.get(WorkOrder, order_id)
-        raise ServiceError(409, "version_conflict", current=current)
+    for key, value in values.items():
+        setattr(order, key, value)
+    order.version = order.version + 1
     session.commit()
-    updated = session.get(WorkOrder, order_id)
-    if updated is None:
-        raise ServiceError(404, "not_found")
-    session.refresh(updated)
-    return updated
+    session.refresh(order)
+    return order

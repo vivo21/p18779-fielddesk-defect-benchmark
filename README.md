@@ -1,6 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】reference solution / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-7 / 2026-12-29
 
-> **分支角色：参考实现。** 本分支在 `workspace` 干净基线上修复 `TASK.md` 的 D1–D9：`func.lower(...).contains(..., autoescape=True)` 字面搜索、UTC 次日零点边界、单条 CASE 全量汇总、`selectinload`、版本条件更新与状态机、`completed_at` 写入、`AbortController` 竞态保护、翻页保留筛选、抽屉保留 409 错误。公开后端 9/9、公开前端 6/6、构建成功、独立 verifier 32/32。
+> **分支角色：规避验证。** 本分支只保留顺序 `version` 校验，把版本更新改成 ORM 读-校验-setattr-commit，没有条件 UPDATE；两个并发同版本 PATCH 都可能返回 200 并静默覆盖一个更新。其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D4 的 `test_d4_concurrent_same_version_is_atomic`。
 
 # FieldDesk 现场派单台
 
