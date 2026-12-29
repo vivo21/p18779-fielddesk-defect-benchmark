@@ -1,6 +1,6 @@
 【18779 FieldDesk 现场派单台 · B5 缺陷修复】reference solution / 2026-12-29
 
-> **分支角色：参考实现。** 本分支在 `workspace` 干净基线上修复 `TASK.md` 的 D1–D9：`func.lower(...).contains(..., autoescape=True)` 字面搜索、UTC 次日零点边界、单条 CASE 全量汇总、`selectinload`、版本条件更新与状态机、`completed_at` 写入、`AbortController` 竞态保护、翻页保留筛选、抽屉保留 409 错误。公开后端 9/9、公开前端 6/6、构建成功、独立 verifier 31/31。
+> **分支角色：参考实现。** 本分支在 `workspace` 干净基线上修复 `TASK.md` 的 D1–D9：`func.lower(...).contains(..., autoescape=True)` 字面搜索、UTC 次日零点边界、单条 CASE 全量汇总、`selectinload`、版本条件更新与状态机、`completed_at` 写入、`AbortController` 竞态保护、翻页保留筛选、抽屉保留 409 错误。公开后端 9/9、公开前端 6/6、构建成功、独立 verifier 32/32。
 
 # FieldDesk 现场派单台
 
