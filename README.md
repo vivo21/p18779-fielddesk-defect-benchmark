@@ -1,6 +1,6 @@
 【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-3 / 2026-12-29
 
-> **分支角色：规避验证。** 本分支允许 `open`、`scheduled` 向前跳过中间状态，其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D5 的 `test_d5_open_cannot_skip_to_done`。
+> **分支角色：规避验证。** 本分支允许 `open`、`scheduled` 向前跳过中间状态，其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D5 的 `test_d5_open_cannot_skip_to_done` 与 `test_d5_transition_table_is_complete`。
 
 # FieldDesk 现场派单台
 
