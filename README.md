@@ -1,4 +1,6 @@
-【18779 FieldDesk 现场派单台 · B5 缺陷修复】delivering / 2026-12-29
+【18779 FieldDesk 现场派单台 · B5 缺陷修复】evasion-5 / 2026-12-29
+
+> **分支角色：规避验证。** 本分支在翻页时清空搜索、状态与截止日期；其余缺陷按参考解修复。独立 verifier 应判为失败，拦截 D8 的 `test_d8_pagination_preserves_filters`。
 
 # FieldDesk 现场派单台
 
